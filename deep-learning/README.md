@@ -18,23 +18,73 @@ This directory provides a foundational workspace for deep learning environments.
 
 ## 1. Running Locally (Direct Host Execution)
 
-### Prerequisites
+When running on a fresh Linux installation, PyTorch's underlying kernel compiler (**Triton**) requires system-level build tools and the Python development headers to compile custom GPU kernels dynamically. If missing, you will run into the classic error: `fatal error: Python.h: No such file or directory`.
 
-Ensure you have python `>= 3.11` and an active virtual environment. If you use `uv`, you can prepare the environment instantly:
+### Quick Setup (Automated)
+
+The most robust way to configure your local system (and automatically install missing headers and compilers like `python3-dev` and `gcc`) is to run the repository's setup script from the root directory:
 
 ```bash
-# Sync and activate environment using uv
-uv sync
-source .venv/bin/activate
+# Go to the repository root
+cd ..
+
+# Run the automated setup script
+./setup_env.sh
 ```
 
-Alternatively, install the core dependencies via pip:
+The script will automatically detect whether **`uv`** or standard **`pip`** is present and synchronize your dependencies accordingly.
+
+---
+
+### Manual Setup (Step-by-step)
+
+If you prefer to configure the system manually:
+
+#### Step 1: Install system headers and compilers
+```bash
+# Update repositories
+sudo apt-get update
+
+# Install essential compilers and Python headers
+sudo apt-get install -y build-essential python3-dev
+
+# Note: If you are running a custom Python version, install its specific header package.
+# For example, if you run Python 3.14:
+# sudo apt-get install -y python3.14-dev
+```
+
+#### Step 2: Establish the Virtual Environment & Dependencies
+
+You can choose your preferred package manager to initialize the environment:
+
+##### Option A: Using `uv` (Recommended & Ultra-Fast)
+If you have `uv` installed, setting up the virtual environment and installing PyTorch/NumPy is instantaneous:
 
 ```bash
+# Create the virtual environment and install dependencies listed in pyproject.toml
+uv venv
+source .venv/bin/activate
+uv sync
+```
+
+##### Option B: Using Standard `pip`
+If you prefer traditional pip, initialize and upgrade via:
+
+```bash
+# Create and activate virtualenv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install requirements
+pip install --upgrade pip
 pip install torch numpy
 ```
 
+---
+
 ### Execution
+
+With your virtual environment activated, run either of the local applications:
 
 #### Run the Generative GPT Transformer Benchmark:
 ```bash
