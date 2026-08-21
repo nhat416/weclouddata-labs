@@ -13,6 +13,7 @@ This directory provides a foundational workspace for deep learning environments.
 *   **`gpu_smoke_test.py`**: A robust Python script designed to test PyTorch configurations. It verifies CUDA availability, runs a matrix multiplication benchmark on varying dimensions, and completes a mini neural network training loop to ensure backpropagation works correctly on the target device.
 *   **`gpu_smoke_test_k8s.yaml`**: A declarative, self-contained Kubernetes manifest. It packages the python smoke test into a `ConfigMap` and runs it using a `Job` targeting the NVIDIA container runtime.
 *   **`pyproject.toml` & `uv.lock`**: Python packaging metadata managed via the ultra-fast `uv` tool.
+*   **`setup_env.sh`** 🛠️: An automated system-dependency and virtual environment configuration script tailored specifically for this deep learning workspace.
 
 ---
 
@@ -22,12 +23,9 @@ When running on a fresh Linux installation, PyTorch's underlying kernel compiler
 
 ### Quick Setup (Automated)
 
-The most robust way to configure your local system (and automatically install missing headers and compilers like `python3-dev` and `gcc`) is to run the repository's setup script from the root directory:
+The most robust way to configure your local system (and automatically install missing headers and compilers like `python3-dev` and `gcc`) is to run the automated setup script directly inside this directory:
 
 ```bash
-# Go to the repository root
-cd ..
-
 # Run the automated setup script
 ./setup_env.sh
 ```

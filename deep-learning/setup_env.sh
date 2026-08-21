@@ -139,8 +139,8 @@ else
     pip install --upgrade pip
     
     # Install dependencies listed in pyproject.toml
-    if [ -f "deep-learning/pyproject.toml" ]; then
-        echo "Installing deep learning packages from deep-learning/pyproject.toml..."
+    if [ -f "pyproject.toml" ]; then
+        echo "Installing deep learning packages from pyproject.toml..."
         pip install "numpy>=2.4.6" "torch>=2.4.0"
     else
         pip install torch numpy
@@ -153,6 +153,5 @@ echo -e "${GREEN}${BOLD}    🎉 SETUP COMPLETE! ENVIRONMENT IS READY 🎉${NC}"
 echo -e "${GREEN}${BOLD}============================================================${NC}"
 echo -e "To start working, run the following commands:"
 echo -e "  ${BOLD}source .venv/bin/activate${NC}"
-echo -e "  ${BOLD}cd deep-learning${NC}"
 echo -e "  ${BOLD}python3 deep_shakespeare_gpt.py${NC}"
 echo -e "============================================================\n"

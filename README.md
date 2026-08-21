@@ -8,11 +8,11 @@ Currently, this repository features environment setups, benchmarks, and interact
 
 ## 🚀 Quick Start (Fresh Environments / Ubuntu)
 
-To ensure that your environment has all the necessary C compilers (`gcc`), Python header files (`Python.h`), and GPU dependencies (crucial for compiling PyTorch/Triton CUDA kernels), run the repository-wide automated setup script:
+To ensure that your environment has all the necessary C compilers (`gcc`), Python header files (`Python.h`), and GPU dependencies (crucial for compiling PyTorch/Triton CUDA kernels) for the **Deep Learning Lab**, navigate to its directory and run the automated setup script:
 
 ```bash
-# 1. Clone the repository and navigate inside
-cd weclouddata-labs
+# 1. Clone the repository and navigate into the deep-learning workspace
+cd weclouddata-labs/deep-learning
 
 # 2. Run the environment configuration script
 ./setup_env.sh
@@ -22,7 +22,7 @@ This script will:
 1. Detect your OS and Python version.
 2. Check for compile-time headers (`Python.h`) and compilers (`gcc`).
 3. Offer to install any missing dependencies via `apt-get` automatically.
-4. Establish a virtual environment `.venv` and synchronize package dependencies.
+4. Establish a local virtual environment `.venv` and synchronize package dependencies (using `uv` if present, or standard `pip`).
 
 ---
 
@@ -30,16 +30,16 @@ This script will:
 
 ```
 .
-├── README.md               # Repository overview (this file)
-├── setup_env.sh            # Automated system-dependency & venv configuration script
-└── deep-learning/          # Deep learning laboratory workspace
-    ├── README.md           # Specific guide and instructions for deep learning/GPU tests
+├── README.md                 # Repository overview (this file)
+└── deep-learning/            # Deep learning laboratory workspace
+    ├── README.md             # Specific guide and instructions for deep learning/GPU tests
+    ├── setup_env.sh          # Automated system-dependency & venv configuration script
     ├── deep_shakespeare_gpt.py # Mini-GPT Transformer trained from scratch on Shakespeare
     ├── deep_shakespeare_gpt_k8s.yaml # Kubernetes Job manifest for Shakespeare GPT
-    ├── gpu_smoke_test.py   # PyTorch/CUDA benchmark and neural network training script
-    ├── gpu_smoke_test_k8s.yaml  # Self-contained Kubernetes Job manifest for GPU workloads
-    ├── pyproject.toml      # Dependency declaration and python configuration
-    └── uv.lock             # uv package manager lockfile
+    ├── gpu_smoke_test.py     # PyTorch/CUDA benchmark and neural network training script
+    ├── gpu_smoke_test_k8s.yaml # Self-contained Kubernetes Job manifest for GPU workloads
+    ├── pyproject.toml        # Dependency declaration and python configuration
+    └── uv.lock               # uv package manager lockfile
 ```
 
 ---
