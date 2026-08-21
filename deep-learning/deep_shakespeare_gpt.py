@@ -389,6 +389,12 @@ def main():
     trained_output = decode(model.generate(context, max_new_tokens=300)[0].tolist())
     print(trained_output)
     print("=" * 60)
+
+    # --- 5. Save the Trained Model ---
+    model_filename = "shakespeare_gpt.pth"
+    print(f"\n💾 Saving trained model weights to '{model_filename}'...")
+    torch.save(model.state_dict(), model_filename)
+    print("✅ Model weights successfully saved! You can load these weights later for instant text generation.")
     print("\nThanks for using Deep Shakespeare GPT!")
 
 if __name__ == '__main__':
